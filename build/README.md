@@ -21,3 +21,27 @@ pip install fonttools brotli
 FONT_PYTHON=python node build/build.mjs   # writes assets/*-dark.svg and *-light.svg
 node build/readme.mjs                     # writes README.md
 ```
+
+## Live numbers
+
+Four pictures show data rather than words, and `.github/workflows/update-profile.yml` redraws
+them four times a day:
+
+- `heatmap`: the last 26 weeks of contributions, from the public contribution calendar.
+- `activity`: yearly totals, private share, pull requests and contributions per month.
+- `stack`: every language GitHub detects in my repositories and the tools found in their package
+  files (`package.json`, `composer.json`, `requirements.txt`, `pyproject.toml`, `Cargo.toml`,
+  `go.mod`, Docker and workflow files). Only names listed in `stack-catalog.mjs` are shown, with the
+  number of repositories that use each one.
+- the star count on the Presentation Skills card.
+
+`activity-data.mjs` and `stack-data.mjs` write the numbers to `activity-data.json` and
+`stack-data.json`. Public data is read with the workflow's own token. Private repositories and
+pull requests are read only with the optional `PROFILE_TOKEN` secret, a read-only token of the
+owner; without it the last private totals are kept as they are. The JSON files hold totals only,
+never the names of private repositories.
+
+```sh
+node build/activity-data.mjs   # uses GH_TOKEN / PROFILE_TOKEN, or the gh login when run locally
+node build/stack-data.mjs
+```

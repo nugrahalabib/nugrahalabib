@@ -1,10 +1,12 @@
 // Writes ../README.md from content.mjs so links, alt text and order stay in one place.
-import { writeFileSync } from 'node:fs';
+import { readFileSync, writeFileSync } from 'node:fs';
 import { join, dirname } from 'node:path';
 import { fileURLToPath } from 'node:url';
+import { stackTotals } from './components/stack.mjs';
 import { ABOUT, CARDS, CONTACT, HERO, JOURNEY, LINKS, MORE_CARDS, PARTNERS, PRINCIPLES, SECTIONS } from './content.mjs';
 
 const HERE = dirname(fileURLToPath(import.meta.url));
+const STACK = stackTotals(JSON.parse(readFileSync(join(HERE, 'stack-data.json'), 'utf8')));
 const pic = (name, alt, attrs = 'width="100%"') =>
   `<picture><source media="(prefers-color-scheme: dark)" srcset="assets/${name}-dark.svg"><img src="assets/${name}-light.svg" ${attrs} alt="${alt.replace(/"/g, '&quot;')}"></picture>`;
 const link = (href, inner) => `<a href="${href}">${inner}</a>`;
@@ -50,6 +52,8 @@ const md = [
   ...cardRows(CARDS),
   '',
   moreWork,
+  '',
+  pic('stack', `What I build with: ${STACK.languages.length} languages and ${STACK.tools} tools across ${STACK.repos} repositories. Languages: ${STACK.languages.map((l) => l.name).join(', ')}. Tools: ${STACK.groups.map((g) => g.items.map((i) => i.name).join(', ')).join(', ')}.`),
   '',
   pic('activity', 'Behind the private repos: real numbers from GitHub for work in private company repositories, with contributions per month.'),
   '',

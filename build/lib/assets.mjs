@@ -1,14 +1,15 @@
 // Embeds prepared images (build/img/prep, build/img) as data URIs and reads their size,
 // so layouts can fit logos and covers without guessing.
 import { readFileSync } from 'node:fs';
-import { join, dirname, extname } from 'node:path';
+import { join, dirname, extname, isAbsolute } from 'node:path';
 import { fileURLToPath } from 'node:url';
 
 const HERE = dirname(fileURLToPath(import.meta.url));
 const IMG = join(HERE, '..', 'img');
-const MIME = { '.webp': 'image/webp', '.svg': 'image/svg+xml', '.png': 'image/png' };
+const MIME = { '.webp': 'image/webp', '.svg': 'image/svg+xml', '.png': 'image/png', '.jpg': 'image/jpeg', '.jpeg': 'image/jpeg' };
 
 function resolve(file) {
+  if (isAbsolute(file)) return file;
   return file.includes('/') ? join(IMG, file) : join(IMG, 'prep', file);
 }
 
@@ -35,10 +36,32 @@ function svgSize(text) {
   return { w: Number(w?.[1] ?? 100), h: Number(h?.[1] ?? 40) };
 }
 
+function pngSize(buf) {
+  return { w: buf.readUInt32BE(16), h: buf.readUInt32BE(20) };
+}
+
+function jpegSize(buf) {
+  let i = 2;
+  while (i < buf.length) {
+    if (buf[i] !== 0xff) { i += 1; continue; }
+    const marker = buf[i + 1];
+    const len = buf.readUInt16BE(i + 2);
+    if (marker >= 0xc0 && marker <= 0xcf && ![0xc4, 0xc8, 0xcc].includes(marker)) {
+      return { h: buf.readUInt16BE(i + 5), w: buf.readUInt16BE(i + 7) };
+    }
+    i += 2 + len;
+  }
+  throw new Error('JPEG size not found');
+}
+
 export function size(file) {
   const path = resolve(file);
   const buf = readFileSync(path);
-  return extname(path) === '.svg' ? svgSize(buf.toString('utf8')) : webpSize(buf);
+  const ext = extname(path).toLowerCase();
+  if (ext === '.svg') return svgSize(buf.toString('utf8'));
+  if (ext === '.png') return pngSize(buf);
+  if (ext === '.jpg' || ext === '.jpeg') return jpegSize(buf);
+  return webpSize(buf);
 }
 
 /** <image> that fits inside a box (contain), centred. */

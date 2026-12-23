@@ -65,6 +65,8 @@
 </p>
 </details>
 
+<picture><source media="(prefers-color-scheme: dark)" srcset="assets/stack-dark.svg"><img src="assets/stack-light.svg" width="100%" alt="What I build with: 23 languages and 62 tools across 32 repositories. Languages: TypeScript, JavaScript, Python, CSS, Rust, Shell, PHP, Blade, Cython, HTML, C, PLpgSQL, XSLT, Astro, PowerShell, Go, Dockerfile, C++, Swift, MDX, Batchfile, SCSS, NSIS. Tools: React, Next.js, Express, Fastify, Laravel, Directus, FastAPI, Socket.IO, Astro, Expo, Hono, Payload CMS, React Native, Tauri, PostgreSQL, Prisma, Drizzle ORM, MySQL, SQLite, Firebase, Redis, MongoDB, SQLAlchemy, MCP, Gemini API, Transformers, LangChain, ONNX Runtime, OpenAI API, PyTorch, Tesseract OCR, Tailwind CSS, Framer Motion, Zustand, Recharts, TanStack Query, Radix UI, Leaflet, Three.js, Tiptap, Alpine.js, GSAP, Zod, Vite, Playwright, Vitest, Puppeteer, Pytest, Jest, Pest, PHPUnit, Docker, Docker Compose, GitHub Actions, PM2, Caddy, Nginx, Nodemailer, Auth.js, WhatsApp (Baileys), Google APIs, Telegram Bot API."></picture>
+
 <picture><source media="(prefers-color-scheme: dark)" srcset="assets/activity-dark.svg"><img src="assets/activity-light.svg" width="100%" alt="Behind the private repos: real numbers from GitHub for work in private company repositories, with contributions per month."></picture>
 
 <picture><source media="(prefers-color-scheme: dark)" srcset="assets/principles-dark.svg"><img src="assets/principles-light.svg" width="100%" alt="How I build. Numbers come from code. Every quote is checked. People approve side effects. Isolation by default. It runs where the data lives."></picture>

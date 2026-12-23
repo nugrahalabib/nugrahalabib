@@ -39,7 +39,7 @@ export const ABOUT = {
   whoAmI: 'Who am I?',
   bio: [
     'I am Nugraha Labib Mujaddid (Nugi), an AI founder, agentic engineer and entrepreneur. I bridge advanced technology with business innovation, corporate governance, legal compliance and the procurement rules that decide whether a system can really be deployed.',
-    'As Founder and Lead AI Engineer of Spead AI, incubated at Caliana Indonesia and validated through the Google for Startups: AI Solution Lab Program 2025, I design multi-agent systems for government bodies, state-owned enterprises and regulated industries, hosted on private cloud or on premise. Our contextual RAG engine cut reporting turnaround by 87%. I also build AgentBuff, AI employees for small businesses, and lead the internal platforms of the EPCC Division at WIKA.',
+    'As Founder and Lead AI Engineer of Spead AI, incubated at Caliana Indonesia and validated through the Google for Startups: AI Solution Lab Program 2025, I design multi-agent systems for government bodies, state-owned enterprises and regulated industries, hosted on private cloud or on premise. Our contextual RAG engine cut reporting turnaround by 87%. I also build AgentBuff, AI employees for small businesses, and lead digital transformation for the EPCC Division at Wijaya Karya.',
     'My work is anchored in research and risk discipline: a Master of Management in New Ventures Innovation at Prasetiya Mulya, strategy work for the President Director of Caliana, and two years of multi-billion rupiah contracts and claims at PT Waskita Karya. Beyond software I run a 100+ room property business, two F&B brands and a TikTok channel with 130K+ followers.',
   ],
   numbersLabel: 'IN NUMBERS',
@@ -98,7 +98,7 @@ export const JOURNEY = {
       items: [
         { label: 'Spead AI · Founder & Lead AI Engineer', start: '2025-11' },
         { label: 'AgentBuff · CEO', start: '2025-05' },
-        { label: 'WIKA EPCC · IT Specialist', start: '2026-10' },
+        { label: 'Wijaya Karya · Lead AI Engineer', start: '2026-10' },
         { label: 'Caliana · Strategic Initiative Analyst', start: '2025-07', end: '2025-12' },
       ],
     },
@@ -184,19 +184,19 @@ export const CARDS = [
   },
   {
     id: 'spead-pro-wika', href: SHOWCASE('spead-pro-wika-showcase'), cover: 'cover-spead-pro.webp', status: { label: 'Pilot', tone: 'green' },
-    kicker: 'WIKA EPCC · TENDER & LEGAL', title: 'Spead AI Pro',
+    kicker: 'WIJAYA KARYA · TENDER & LEGAL', title: 'Spead AI Pro',
     description: 'AI workspace for the tender and contract team: it fills the tender document review from a contract package and checks every quote against the source.',
     facts: [{ value: 'Cited', label: 'every quote verified' }, { value: 'PDF + Office', label: 'read with OCR' }, { value: 'SSO + 2FA', label: 'company sign-in' }],
   },
   {
     id: 'hc-platform', href: SHOWCASE('wika-hc-platform-showcase'), cover: 'cover-hc-platform.webp', status: LIVE,
-    kicker: 'WIKA EPCC · HUMAN CAPITAL', title: 'HC Platform',
+    kicker: 'WIJAYA KARYA · HUMAN CAPITAL', title: 'HC Platform',
     description: "One door for Human Capital work that replaced the team's Excel workbooks: tender certificates, assignment letters, training, employee data and an AI assistant.",
-    facts: [{ value: '6', label: 'apps in one door' }, { value: 'Sep 2026', label: 'live since' }, { value: 'RLS', label: 'data per division' }],
+    facts: [{ value: '10', label: 'modules in one door' }, { value: '106', label: 'assistant tools' }, { value: 'ID | EN', label: 'bilingual' }],
   },
   {
     id: 'q-nexus', href: SHOWCASE('wika-q-nexus-showcase'), cover: 'cover-q-nexus.webp', status: LIVE,
-    kicker: 'WIKA EPCC · PROCUREMENT', title: 'Q-NEXUS',
+    kicker: 'WIJAYA KARYA · PROCUREMENT', title: 'Q-NEXUS',
     description: 'Vendor procurement for EPCC tenders, from RFQ and BOQ revisions to quotation reading, technical and commercial evaluation, negotiation and a price database.',
     facts: [{ value: '10', label: 'roles, one flow' }, { value: 'RFQ to award', label: 'end to end' }, { value: 'ID | EN', label: 'bilingual' }],
   },
@@ -207,7 +207,7 @@ export const CARDS = [
     facts: [{ value: '14', label: 'MCP resources' }, { value: '6', label: 'agent tools' }, { value: 'Human', label: 'approves actions' }],
   },
   {
-    id: 'presentation-skills', href: SHOWCASE('AgentBuff-Presentation-Skills'), cover: 'cover-presentation.webp', status: { label: '9 stars', tone: 'grey' },
+    id: 'presentation-skills', href: SHOWCASE('AgentBuff-Presentation-Skills'), cover: 'cover-presentation.webp', status: { label: '9 stars', tone: 'grey' }, stars: 'AgentBuff-Presentation-Skills',
     kicker: 'OPEN SOURCE · MIT', title: 'Presentation Skills',
     description: 'A skill any coding agent can follow to build HTML decks for non-designers, then export PDF, PNG or PPTX that match the HTML pixel for pixel.',
     facts: [{ value: '34', label: 'design templates' }, { value: '4', label: 'export formats' }, { value: 'Any agent', label: 'Claude Code, Codex' }],
@@ -239,7 +239,7 @@ export const PRINCIPLES = {
     { icon: 'calc', title: 'Numbers come from code', text: 'In AI Co-Founder and Buff Your Money the model may propose, but tested code computes every figure a user sees.' },
     { icon: 'quote', title: 'Every quote is checked', text: 'Spead AI Pro tells the reviewer whether each citation appears in full, in part or not at all in the contract.' },
     { icon: 'check', title: 'People approve side effects', text: 'Agents on Kasir POS or on company systems can draft; a person approves anything that changes data.' },
-    { icon: 'box', title: 'Isolation by default', text: 'One container per AgentBuff user, tenant limits in the data layer, row level security on the WIKA platforms.' },
+    { icon: 'box', title: 'Isolation by default', text: 'One container per AgentBuff user, tenant limits in the data layer, access checked per role and project on the Wijaya Karya platforms.' },
     { icon: 'server', title: 'It runs where the data lives', text: 'Spead AI deploys to private cloud or on premise for government bodies, BUMN and regulated industries.' },
   ],
 };
@@ -262,7 +262,7 @@ export const SECTIONS = {
 export const MORE_CARDS = [
   {
     id: 'dashpro', href: SHOWCASE('wika-pms-showcase'), cover: 'cover-pms.webp', status: { label: 'In development', tone: 'grey' },
-    kicker: 'WIKA EPCC · PROJECT CONTROL', title: 'DashPro',
+    kicker: 'WIJAYA KARYA · PROJECT CONTROL', title: 'DashPro',
     description: 'Project control for the EPCC Division that replaces an Excel dashboard: progress, delay causes and a formula engine, rebuilt with secure sign-in.',
     facts: [{ value: 'Nov 2026', label: 'rebuild started' }, { value: '9', label: 'planned releases' }, { value: '31', label: 'delay categories' }],
   },

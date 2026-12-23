@@ -1,0 +1,71 @@
+name: Update profile
+
+# Redraws the pictures that show live numbers: the contribution heatmap, "Behind the private
+# repos", "What I build with" and the star count on the Presentation Skills card.
+on:
+  schedule:
+    - cron: '17 */6 * * *' # four times a day
+  workflow_dispatch:
+
+permissions:
+  contents: write
+  actions: write
+
+concurrency:
+  group: update-profile
+  cancel-in-progress: false
+
+jobs:
+  update:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+
+      - name: Install the font subsetter
+        run: pip install fonttools brotli
+
+      # GH_TOKEN reads public data. PROFILE_TOKEN (optional, read-only, set by the owner) also
+      # reads private repos and pull requests; without it the last private totals are kept.
+      - name: Fetch the latest numbers
+        env:
+          GH_TOKEN: ${{ github.token }}
+          PROFILE_TOKEN: ${{ secrets.PROFILE_TOKEN }}
+        run: |
+          node build/activity-data.mjs
+          node build/stack-data.mjs
+
+      - name: Redraw the pictures that show data
+        env:
+          FONT_PYTHON: python
+          FONT_CACHE: ${{ runner.temp }}/font-cache
+        run: |
+          node build/build.mjs heatmap activity stack card-presentation-skills
+          node build/readme.mjs
+
+      - name: Commit if anything changed
+        run: |
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git add assets README.md build/activity-data.json build/stack-data.json
+          if git diff --cached --quiet; then
+            echo 'Nothing new since the last run.'
+          else
+            git commit -m 'chore: refresh profile numbers'
+            git pull --rebase --quiet
+            git push
+          fi
+
+      # GitHub pauses scheduled workflows after 60 quiet days; enabling it again resets that.
+      - name: Keep the schedule alive
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: gh api -X PUT "repos/${{ github.repository }}/actions/workflows/update-profile.yml/enable"
