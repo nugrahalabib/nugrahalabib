@@ -1,7 +1,7 @@
 {
-  "updated": "2026-12-25",
+  "updated": "2026-12-26",
   "subtitle": "Most of my work lives in private company repositories. Real numbers from GitHub.",
-  "period": "2025-12-21 to 2026-12-25",
+  "period": "2025-12-21 to 2026-12-26",
   "stats": [
     {
       "value": "5,434",
@@ -93,9 +93,9 @@
   },
   "heatmap": {
     "from": "2026-06-28",
-    "to": "2026-12-25",
+    "to": "2026-12-26",
     "total": 4916,
-    "days": 181,
+    "days": 182,
     "active": 153,
     "longest": 64,
     "busiest": {
@@ -1064,6 +1064,11 @@
           "date": "2026-12-25",
           "weekday": 5,
           "count": 13
+        },
+        {
+          "date": "2026-12-26",
+          "weekday": 6,
+          "count": 0
         }
       ]
     ]
