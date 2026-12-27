@@ -1,17 +1,17 @@
 {
-  "updated": "2026-12-26",
+  "updated": "2026-12-27",
   "subtitle": "Most of my work lives in private company repositories. Real numbers from GitHub.",
-  "period": "2025-12-21 to 2026-12-26",
+  "period": "2025-12-28 to 2026-12-27",
   "stats": [
     {
-      "value": "5,455",
+      "value": "5,458",
       "label": "contributions in",
       "label2": "the last 12 months"
     },
     {
       "value": "92%",
       "label": "of them in private",
-      "label2": "repositories (5,028)"
+      "label2": "repositories (5,031)"
     },
     {
       "value": "450",
@@ -71,7 +71,7 @@
     },
     {
       "label": "Dec",
-      "total": 468
+      "total": 471
     }
   ],
   "products": [
@@ -92,11 +92,11 @@
     "updated": "2026-12-23"
   },
   "heatmap": {
-    "from": "2026-06-28",
-    "to": "2026-12-26",
-    "total": 4937,
-    "days": 182,
-    "active": 154,
+    "from": "2026-07-05",
+    "to": "2026-12-27",
+    "total": 4828,
+    "days": 176,
+    "active": 149,
     "longest": 64,
     "busiest": {
       "date": "2026-10-18",
@@ -106,46 +106,9 @@
     "thresholds": [
       14,
       25,
-      36
+      40
     ],
     "weeks": [
-      [
-        {
-          "date": "2026-06-28",
-          "weekday": 0,
-          "count": 0
-        },
-        {
-          "date": "2026-06-29",
-          "weekday": 1,
-          "count": 3
-        },
-        {
-          "date": "2026-06-30",
-          "weekday": 2,
-          "count": 4
-        },
-        {
-          "date": "2026-07-01",
-          "weekday": 3,
-          "count": 27
-        },
-        {
-          "date": "2026-07-02",
-          "weekday": 4,
-          "count": 32
-        },
-        {
-          "date": "2026-07-03",
-          "weekday": 5,
-          "count": 16
-        },
-        {
-          "date": "2026-07-04",
-          "weekday": 6,
-          "count": 30
-        }
-      ],
       [
         {
           "date": "2026-07-05",
@@ -1069,6 +1032,13 @@
           "date": "2026-12-26",
           "weekday": 6,
           "count": 21
+        }
+      ],
+      [
+        {
+          "date": "2026-12-27",
+          "weekday": 0,
+          "count": 3
         }
       ]
     ]
