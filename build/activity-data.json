@@ -4,14 +4,14 @@
   "period": "2025-12-28 to 2026-12-28",
   "stats": [
     {
-      "value": "5,458",
+      "value": "5,473",
       "label": "contributions in",
       "label2": "the last 12 months"
     },
     {
       "value": "92%",
       "label": "of them in private",
-      "label2": "repositories (5,036)"
+      "label2": "repositories (5,051)"
     },
     {
       "value": "450",
@@ -71,7 +71,7 @@
     },
     {
       "label": "Dec",
-      "total": 476
+      "total": 491
     }
   ],
   "products": [
@@ -94,7 +94,7 @@
   "heatmap": {
     "from": "2026-07-05",
     "to": "2026-12-28",
-    "total": 4833,
+    "total": 4848,
     "days": 177,
     "active": 150,
     "longest": 64,
@@ -104,7 +104,7 @@
       "count": 146
     },
     "thresholds": [
-      13,
+      14,
       24,
       39
     ],
@@ -1043,7 +1043,7 @@
         {
           "date": "2026-12-28",
           "weekday": 1,
-          "count": 4
+          "count": 19
         }
       ]
     ]
