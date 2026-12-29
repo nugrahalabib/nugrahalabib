@@ -1,17 +1,17 @@
 {
-  "updated": "2026-12-28",
+  "updated": "2026-12-29",
   "subtitle": "Most of my work lives in private company repositories. Real numbers from GitHub.",
-  "period": "2025-12-28 to 2026-12-28",
+  "period": "2025-12-28 to 2026-12-29",
   "stats": [
     {
-      "value": "5,473",
+      "value": "5,487",
       "label": "contributions in",
       "label2": "the last 12 months"
     },
     {
       "value": "92%",
       "label": "of them in private",
-      "label2": "repositories (5,051)"
+      "label2": "repositories (5,065)"
     },
     {
       "value": "450",
@@ -19,7 +19,7 @@
       "label2": "436 merged"
     },
     {
-      "value": "185",
+      "value": "186",
       "label": "active days, longest",
       "label2": "streak 64 days"
     }
@@ -71,7 +71,7 @@
     },
     {
       "label": "Dec",
-      "total": 491
+      "total": 505
     }
   ],
   "products": [
@@ -93,10 +93,10 @@
   },
   "heatmap": {
     "from": "2026-07-05",
-    "to": "2026-12-28",
-    "total": 4848,
-    "days": 177,
-    "active": 150,
+    "to": "2026-12-29",
+    "total": 4862,
+    "days": 178,
+    "active": 151,
     "longest": 64,
     "busiest": {
       "date": "2026-10-18",
@@ -1044,6 +1044,11 @@
           "date": "2026-12-28",
           "weekday": 1,
           "count": 19
+        },
+        {
+          "date": "2026-12-29",
+          "weekday": 2,
+          "count": 14
         }
       ]
     ]
